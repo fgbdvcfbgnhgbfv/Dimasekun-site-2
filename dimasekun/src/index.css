@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #000000;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF0000;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B0000;
+}
+
+/* Selection */
+::selection {
+  background: #FF0000;
+  color: #FFFFFF;
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 0.3s infinite linear alternate-reverse;
+  color: #FF0000;
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 0.3s infinite linear alternate-reverse;
+  color: #00FFFF;
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(30% 0 30% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(2px, -2px); }
+  20% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(70% 0 20% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, -2px); }
+  100% { clip-path: inset(0% 0 90% 0); transform: translate(-2px, 2px); }
+}
+
+/* Blood drip effect */
+.blood-drip {
+  position: relative;
+}
+
+.blood-drip::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(to bottom, #FF0000, transparent);
+  animation: drip 2s infinite;
+}
+
+@keyframes drip {
+  0% { height: 0; opacity: 1; }
+  50% { height: 30px; opacity: 1; }
+  100% { height: 50px; opacity: 0; }
+}
+
+/* Card hover glow */
+.card-glow {
+  transition: all 0.3s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+  transform: translateY(-5px);
+}
+
+/* Text shadow for titles */
+.title-shadow {
+  text-shadow: 2px 2px 0 #FF0000, -2px -2px 0 #8B0000;
+}
+
+/* Red gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF0000 0%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Particle background */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Section styling */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Button styling */
+.btn-propaganda {
+  @apply px-8 py-4 border-2 border-dim-red bg-transparent text-white uppercase tracking-wider;
+  transition: all 0.3s ease;
+  font-family: 'Oswald', sans-serif;
+}
+
+.btn-propaganda:hover {
+  @apply bg-dim-red text-black;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+}
+
+/* Rarity colors */
+.rarity-common { color: #808080; }
+.rarity-rare { color: #0080FF; }
+.rarity-epic { color: #8000FF; }
+.rarity-mythical { color: #FF0080; }
+.rarity-legendary { color: #FFD700; }
+
+/* Custom utility classes */
+.font-oswald {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-roboto {
+  font-family: 'Roboto', sans-serif;
+}
